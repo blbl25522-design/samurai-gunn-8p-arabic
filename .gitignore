@@ -1,0 +1,6 @@
+work/
+*.win
+dump/
+mod/
+exp/
+build/

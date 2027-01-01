@@ -1,0 +1,10 @@
+using System;
+using System.IO;
+using System.Linq;
+EnsureDataLoaded();
+string dir = Environment.GetEnvironmentVariable("SG1_MOD_DIR");
+var files = Directory.GetFiles(dir, "*.gml");
+var g = new UndertaleModLib.Compiler.CodeImportGroup(Data) { AutoCreateAssets = true };
+foreach (var f in files) g.QueueReplace(Path.GetFileNameWithoutExtension(f), File.ReadAllText(f));
+var res = g.Import();
+Console.WriteLine("Imported " + files.Length + " files");
